@@ -294,7 +294,7 @@ export default {
         <template v-if="window.embed">
           <iframe :data-context="window.embed.includes('spotify.com')
             ? 'spotify'
-            : window.embed.includes('https://api.trentbrew.com/cv-framer')
+            : window.embed.includes('trentbrew-cv.framer.website')
               ? 'cv'
               : window.embed.includes('brew.build')
                 ? 'brew'
