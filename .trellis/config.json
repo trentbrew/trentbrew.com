@@ -1,5 +1,5 @@
 {
-  "rootPath": "/Users/trentbrew/me/trentbrew.com/app/client-vue",
+  "rootPath": "@self",
   "ignorePatterns": [
     "node_modules",
     ".git",
