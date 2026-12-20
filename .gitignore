@@ -1,6 +1,5 @@
 .DS_Store
 node_modules
-cv-site/node_modules
 /public/cv
 /dist
 

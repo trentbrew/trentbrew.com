@@ -9,8 +9,7 @@
     "start": "export NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve",
     "serve": "export NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve",
     "dev": "export NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve",
-    "build:cv": "npm install --prefix cv-site && npm run build --prefix cv-site",
-    "build": "npm run build:cv && vue-cli-service build",
+    "build": "vue-cli-service build",
     "gallery:sync": "node scripts/sync-gallery-fallback.mjs"
   },
   "dependencies": {
