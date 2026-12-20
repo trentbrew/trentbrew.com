@@ -9,58 +9,49 @@ const track = computed(() => [...props.logos, ...props.logos])
 </script>
 
 <template>
-  <div class="marquee-wrap" aria-hidden="false">
-    <div class="marquee">
-      <div class="track">
-        <div v-for="(src, index) in track" :key="`${src}-${index}`" class="logo-cell">
-          <img :src="src" alt="" loading="lazy" decoding="async" />
-        </div>
-      </div>
+  <div class="marquee">
+    <div class="track">
+      <img
+        v-for="(src, index) in track"
+        :key="`${src}-${index}`"
+        :src="src"
+        alt=""
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   </div>
 </template>
 
 <style scoped>
-.marquee-wrap {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
+/* Measured: 40px icons in a single scrolling row. */
 .marquee {
-  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
 .track {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 28px;
   width: max-content;
-  animation: scroll 45s linear infinite;
-  padding: 8px 0 16px;
+  animation: slide 40s linear infinite;
 }
 
 .track:hover {
   animation-play-state: paused;
 }
 
-.logo-cell {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
-  background: var(--cv-surface);
-  border: 1px solid var(--cv-border);
-  display: grid;
-  place-items: center;
-  padding: 12px;
-}
-
-.logo-cell img {
-  width: 100%;
-  height: 100%;
+.track img {
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
-@keyframes scroll {
+@keyframes slide {
   from {
     transform: translateX(0);
   }
@@ -74,7 +65,7 @@ const track = computed(() => [...props.logos, ...props.logos])
     animation: none;
     flex-wrap: wrap;
     width: 100%;
-    justify-content: center;
+    gap: 20px;
   }
 }
 </style>

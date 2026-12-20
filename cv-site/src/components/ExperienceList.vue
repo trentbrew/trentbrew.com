@@ -17,18 +17,19 @@ function toggle(index) {
     <li v-for="(job, index) in items" :key="job.company" class="job">
       <button
         type="button"
-        class="job-head"
+        class="row"
         :aria-expanded="openIndex === index"
         @click="toggle(index)"
       >
-        <div class="job-meta">
-          <h3 class="company">{{ job.company }}</h3>
-          <p class="role">{{ job.role }}</p>
-        </div>
-        <p class="dates">{{ job.dates }}</p>
+        <img v-if="job.logo" class="logo" :src="job.logo" :alt="`${job.company} logo`" width="48" height="48" />
+        <span class="text">
+          <span class="company">{{ job.company }}</span>
+          <span class="role">{{ job.role }}</span>
+        </span>
+        <span class="dates">{{ job.dates }}</span>
         <span class="chevron" :class="{ open: openIndex === index }" aria-hidden="true" />
       </button>
-      <div v-if="openIndex === index && job.details?.length" class="job-body">
+      <div v-if="openIndex === index && job.details?.length" class="body">
         <ul>
           <li v-for="(line, i) in job.details" :key="i">{{ line }}</li>
         </ul>
@@ -38,109 +39,113 @@ function toggle(index) {
 </template>
 
 <style scoped>
+/* Measured: 570px rows, 69px tall, 48px logo, 8px radius on the logo. */
 .experience {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.job + .job {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.row {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.job {
-  border-radius: var(--cv-radius);
-  background: var(--cv-surface);
-  border: 1px solid var(--cv-border);
-  overflow: hidden;
-}
-
-.job-head {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 12px 16px;
   align-items: center;
-  padding: 18px 20px;
-  background: transparent;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 0;
+  background: none;
   border: none;
   color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease;
 }
 
-.job-head:hover {
-  background: var(--cv-surface-2);
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
-.job-meta {
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
 .company {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.2px;
+  color: var(--cv-text);
 }
 
 .role {
-  margin: 4px 0 0;
-  color: var(--cv-muted);
-  font-size: 0.9375rem;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--cv-dim);
 }
 
 .dates {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--cv-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--cv-dim);
   white-space: nowrap;
 }
 
 .chevron {
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid var(--cv-muted);
-  border-bottom: 2px solid var(--cv-muted);
-  transform: rotate(45deg);
+  width: 6px;
+  height: 6px;
+  border-right: 1.2px solid var(--cv-dim);
+  border-bottom: 1.2px solid var(--cv-dim);
+  transform: rotate(45deg) translateY(-1px);
   transition: transform 0.2s ease;
-  margin-right: 4px;
+  flex-shrink: 0;
 }
 
 .chevron.open {
-  transform: rotate(-135deg) translateY(3px);
+  transform: rotate(-135deg) translateY(-2px);
 }
 
-.job-body {
-  padding: 0 20px 18px;
-  border-top: 1px solid var(--cv-border);
+.body {
+  padding: 0 0 16px 64px;
 }
 
-.job-body ul {
-  margin: 14px 0 0;
-  padding-left: 1.1rem;
-  color: var(--cv-muted);
-  font-size: 0.9375rem;
+.body ul {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--cv-body);
 }
 
-.job-body li + li {
-  margin-top: 8px;
+.body li + li {
+  margin-top: 6px;
 }
 
-@media (max-width: 640px) {
-  .job-head {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
+@media (max-width: 520px) {
+  .row {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .dates {
-    grid-column: 1;
-    white-space: normal;
+    width: 100%;
+    padding-left: 64px;
   }
 
-  .chevron {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    align-self: center;
+  .body {
+    padding-left: 0;
   }
 }
 </style>

@@ -1,14 +1,22 @@
 :root {
   --cv-bg: #181818;
-  --cv-surface: #222222;
-  --cv-surface-2: #2a2a2a;
-  --cv-border: rgba(255, 255, 255, 0.08);
-  --cv-text: #f4f4f5;
-  --cv-muted: #a1a1aa;
-  --cv-accent: #95d098;
-  --cv-radius: 12px;
-  --cv-max: 1120px;
-  --cv-font: 'Inter', system-ui, -apple-system, sans-serif;
+  --cv-card: #222222;
+  --cv-text: rgba(255, 255, 255, 0.94);
+  --cv-body: rgba(255, 255, 255, 0.74);
+  --cv-dim: rgba(255, 255, 255, 0.64);
+  --cv-border: rgba(255, 255, 255, 0.18);
+  --cv-radius: 8px;
+
+  /* Measured from the Framer page: 810px container, 120px side padding, 570px column. */
+  --cv-container: 810px;
+  --cv-pad-x: 120px;
+  --cv-column: 570px;
+  --cv-section-gap: 42px;
+  --cv-label-gap: 32px;
+
+  --font-display: 'General Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter Display', 'Inter', system-ui, sans-serif;
+  --font-chip: 'Geist', 'Inter', system-ui, sans-serif;
 }
 
 *,
@@ -18,26 +26,23 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
   background: var(--cv-bg);
-  color: var(--cv-text);
-  font-family: var(--cv-font);
+  color: var(--cv-body);
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 24px;
   -webkit-font-smoothing: antialiased;
-}
-
-#app {
-  min-height: 100vh;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
 button {
@@ -45,18 +50,20 @@ button {
 }
 
 img {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+@media (max-width: 809px) {
+  :root {
+    --cv-pad-x: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --cv-pad-x: 16px;
+    --cv-section-gap: 32px;
+    --cv-label-gap: 20px;
+  }
 }

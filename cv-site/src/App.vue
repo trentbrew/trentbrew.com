@@ -16,96 +16,131 @@ import {
 </script>
 
 <template>
-  <div class="cv-page">
+  <div class="page">
     <header class="hero">
-      <div class="hero-inner">
+      <img
+        v-if="profile.avatar"
+        class="avatar"
+        :src="profile.avatar"
+        :alt="profile.name"
+        width="100"
+        height="100"
+      />
+      <div class="hero-text">
         <h1>{{ profile.name }}</h1>
         <p class="tagline">{{ profile.tagline }}</p>
       </div>
     </header>
 
-    <main class="content">
-      <section class="block">
-        <SectionHeading title="About" />
-        <p class="about">{{ profile.about }}</p>
-      </section>
+    <section class="block">
+      <SectionHeading title="About" />
+      <p class="about">{{ profile.about }}</p>
+    </section>
 
-      <section class="block">
-        <SectionHeading title="Core Skills" />
-        <SkillPills :skills="skills" />
-      </section>
+    <section class="block">
+      <SectionHeading title="Core Skills" />
+      <SkillPills :skills="skills" />
+    </section>
 
-      <section class="block">
-        <SectionHeading title="Experience" />
-        <ExperienceList :items="experience" />
-      </section>
+    <section class="block">
+      <SectionHeading title="Experience" />
+      <ExperienceList :items="experience" />
+    </section>
 
-      <section class="block">
-        <SectionHeading title="tech-stack" />
-        <TechMarquee :logos="techLogos" />
-      </section>
+    <section class="block">
+      <SectionHeading title="tech-stack" />
+      <TechMarquee :logos="techLogos" />
+    </section>
 
-      <ProjectCarousel
-        v-for="group in projectGroups"
-        :key="group.id"
-        :title="group.title"
-        :projects="group.projects"
-      />
+    <ProjectCarousel
+      v-for="group in projectGroups"
+      :key="group.id"
+      :title="group.title"
+      :projects="group.projects"
+    />
 
-      <section class="block links-block">
-        <SectionHeading title="Links" />
-        <LinkGrid :links="links" />
-      </section>
-    </main>
+    <section class="block">
+      <SectionHeading title="Links" />
+      <LinkGrid :links="links" />
+    </section>
   </div>
 </template>
 
 <style scoped>
-.cv-page {
-  padding-bottom: 64px;
-}
-
-.hero {
-  padding: 48px 24px 32px;
-  border-bottom: 1px solid var(--cv-border);
-}
-
-.hero-inner {
-  max-width: var(--cv-max);
+/* Measured: 810px container, 120px side padding, 20px top / 80px bottom, 42px section gap. */
+.page {
+  width: 100%;
+  max-width: var(--cv-container);
   margin: 0 auto;
+  padding: 20px var(--cv-pad-x) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-section-gap);
+}
+
+/* Measured hero: row layout, avatar + text, 24px gap, vertically centered. */
+.hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding-top: 80px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 70px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #fff;
+  mask-image: linear-gradient(284deg, rgba(0, 0, 0, 0.32) -17%, #000 100%);
 }
 
 .tagline {
-  margin: 8px 0 0;
-  font-size: 1.125rem;
-  color: var(--cv-muted);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 16.8px;
+  color: var(--cv-body);
 }
 
-.content {
-  max-width: var(--cv-max);
-  margin: 0 auto;
-  padding: 40px 24px 0;
-}
-
-.block + .block {
-  margin-top: 40px;
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-label-gap);
 }
 
 .about {
   margin: 0;
-  max-width: 42rem;
-  font-size: 1.0625rem;
-  color: var(--cv-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--cv-body);
 }
 
-.links-block {
-  margin-top: 56px;
+@media (max-width: 520px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .avatar {
+    width: 76px;
+    height: 76px;
+  }
 }
 </style>

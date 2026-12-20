@@ -5,6 +5,8 @@ export const profile = {
   tagline: 'Product Engineer in LA',
   about:
     'A creative, passionate builder interested in the intersection of UX and AI.',
+  avatar:
+    'https://framerusercontent.com/images/OpyZHx76WpozmkqqLYeHsf8itio.png?width=400&height=400',
 }
 
 export const skills = [
@@ -27,6 +29,7 @@ export const experience = [
     company: 'Turtle Labs',
     role: 'Founder, Product Engineer',
     dates: 'Jul 2024 - Present',
+    logo: 'https://framerusercontent.com/images/8nI0rmzQR1iRZjX40lIWucz4A.svg?width=96&height=96',
     details: [
       'Building Trellis, a local-first semantic graph platform for agents and collaborative software.',
       'Product design and full-stack engineering across Studio, sync, and developer tooling.',
@@ -36,6 +39,7 @@ export const experience = [
     company: 'Toolkit',
     role: 'Full-Stack Engineer',
     dates: 'Nov 2025 - Apr 2026',
+    logo: 'https://framerusercontent.com/images/Dq9qtu8A11Rjw71VGgxgNO5Y58.png?width=96&height=96',
     details: [
       'Contract full-stack work on client products spanning web apps and internal tools.',
     ],
@@ -44,6 +48,7 @@ export const experience = [
     company: 'Gumbo Media',
     role: 'Lead Designer',
     dates: 'Jun 2022 - Nov 2025',
+    logo: 'https://framerusercontent.com/images/XgM4KQ66TNiGM9jGzOgv8qc2Io.png?width=96&height=96',
     details: [
       'Led design for agency clients: brand, web, and product UI across editorial and marketing surfaces.',
       'Partnered with engineering on implementation quality and design systems.',
@@ -53,44 +58,46 @@ export const experience = [
     company: '64 Robots',
     role: 'Front-end Developer',
     dates: 'Aug 2022 - Nov 2022',
+    logo: 'https://framerusercontent.com/images/7CUmRF1j2WhjHQgOro4Q3Ui7hQ.png?width=96&height=96',
     details: ['Vue and React front-end development for client deliverables.'],
   },
   {
     company: 'Lofty Labs',
     role: 'Software Engineer',
     dates: 'Mar 2021 - Jan 2022',
+    logo: 'https://framerusercontent.com/images/AX05FmCcCoVv9wNmLTuOriNn5c.jpeg?width=96&height=96',
     details: ['Full-stack features in JavaScript ecosystems for consulting clients.'],
   },
   {
     company: 'Harbor Global',
     role: 'Web Developer Intern',
     dates: 'Mar 2020 - Mar 2021',
+    logo: 'https://framerusercontent.com/images/UuLkL4wFAAxgepmwvysFdzoMc.jpg?width=96&height=96',
     details: ['Marketing sites and CMS-driven pages for international education programs.'],
   },
 ]
 
-/** Tech stack logos (Framer CDN — run scripts/sync-cv-assets.mjs to vendor locally). */
+/** Tech stack icons, in the order the Framer marquee renders them. */
+const FRAMER = 'https://framerusercontent.com/images/'
+
 export const techLogos = [
-  'https://framerusercontent.com/images/OpyZHx76WpozmkqqLYeHsf8itio.png?width=200&height=200',
-  'https://framerusercontent.com/images/8nI0rmzQR1iRZjX40lIWucz4A.svg?width=80&height=80',
-  'https://framerusercontent.com/images/Dq9qtu8A11Rjw71VGgxgNO5Y58.png?width=200&height=200',
-  'https://framerusercontent.com/images/XgM4KQ66TNiGM9jGzOgv8qc2Io.png?width=180&height=180',
-  'https://framerusercontent.com/images/7CUmRF1j2WhjHQgOro4Q3Ui7hQ.png?width=200&height=200',
-  'https://framerusercontent.com/images/AX05FmCcCoVv9wNmLTuOriNn5c.jpeg?width=200&height=200',
-  'https://framerusercontent.com/images/UuLkL4wFAAxgepmwvysFdzoMc.jpg?width=200&height=200',
-  'https://framerusercontent.com/images/Gu4ZxZobkCdFxmgd3uTrlNQsOA.png?width=200&height=200',
-  'https://framerusercontent.com/images/v98FA6xADIvOYhqeeofgECxAs.png?width=200&height=200',
-  'https://framerusercontent.com/images/yw84kmR4ESgU77Kdy964FtPwKao.png?width=200&height=200',
-  'https://framerusercontent.com/images/dMJHVuEH6KoCe0DQRthjmn96BIQ.png?width=185&height=185',
-  'https://framerusercontent.com/images/iWfc3QqEVPgxekNfKWZwANggUZA.png?width=200&height=200',
-  'https://framerusercontent.com/images/D6szS9MrRY8hOgby0NmboJSTMk.png?width=200&height=200',
-  'https://framerusercontent.com/images/y4pi2rAxl42pkR45Uusi3NIzQ.png?width=200&height=200',
-  'https://framerusercontent.com/images/S2slpLEpyI9DShDGh7xaFZmTQ24.png?width=200&height=200',
-  'https://framerusercontent.com/images/FFRjRwJOXdhTOQuIanh31iV15w0.svg?width=40&height=40',
-  'https://framerusercontent.com/images/ZgnTIlxDT6B5H7pmfAP6GE2EONw.png?width=200&height=200',
-  'https://framerusercontent.com/images/j6k5SEpnroxdOr5997qYBtcgk.png?width=200&height=200',
-  'https://framerusercontent.com/images/Nc6kULEYmbVIOLRrzNQZxYI9qk.png?width=200&height=200',
-]
+  'Gu4ZxZobkCdFxmgd3uTrlNQsOA.png',
+  'v98FA6xADIvOYhqeeofgECxAs.png',
+  'yw84kmR4ESgU77Kdy964FtPwKao.png',
+  'FroyPvOih7RDwthiLSjvWpex7EE.png',
+  'dMJHVuEH6KoCe0DQRthjmn96BIQ.png',
+  'iWfc3QqEVPgxekNfKWZwANggUZA.png',
+  'D6szS9MrRY8hOgby0NmboJSTMk.png',
+  'y4pi2rAxl42pkR45Uusi3NIzQ.png',
+  'S2slpLEpyI9DShDGh7xaFZmTQ24.png',
+  'FFRjRwJOXdhTOQuIanh31iV15w0.svg',
+  'ZgnTIlxDT6B5H7pmfAP6GE2EONw.png',
+  'j6k5SEpnroxdOr5997qYBtcgk.png',
+  'Nc6kULEYmbVIOLRrzNQZxYI9qk.png',
+  '3Q6ROmLtHd50qRrkCaSW9LQWec.png',
+  'MlJTnaaaGGfVT45IycI3RMjOM.png',
+  'VmgWdCTjJQsHSAOxiTSVOdGg.png',
+].map((file) => `${FRAMER}${file}?width=80&height=80`)
 
 export const projectGroups = [
   {
