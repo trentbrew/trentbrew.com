@@ -11,32 +11,45 @@ defineProps({
 </template>
 
 <style scoped>
-/* Measured: chips are text-only, 16px Geist, 0.32px tracking, gap ~22px horizontal. */
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 22px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Neutral badge: subtle surface, hairline border, no accent color. */
 .skills li {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--cv-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   font-family: var(--font-chip);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 22.4px;
-  letter-spacing: 0.32px;
+  line-height: 20px;
+  letter-spacing: 0.2px;
   color: rgba(255, 255, 255, 0.84);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.skills li:hover {
+  background: #2a2a2a;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 @media (max-width: 520px) {
   .skills {
-    gap: 10px 18px;
+    gap: 6px;
   }
 
   .skills li {
-    font-size: 15px;
+    font-size: 13px;
+    padding: 5px 10px;
   }
 }
 </style>
