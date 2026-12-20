@@ -4,6 +4,7 @@
   "installCommand": "npm install --legacy-peer-deps",
   "buildCommand": "npm run build",
   "rewrites": [
+    { "source": "/cv", "destination": "/cv/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

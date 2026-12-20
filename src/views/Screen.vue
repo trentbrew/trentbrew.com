@@ -22,7 +22,7 @@ export default {
   },
   mounted() {
     if (window.innerWidth <= 600) {
-      window.location.href = "https://trentbrew-cv.framer.website/";
+      window.location.href = "/cv/";
       return;
     }
     requestAnimationFrame(() => {

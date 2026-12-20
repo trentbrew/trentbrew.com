@@ -33,7 +33,7 @@
     },
     mounted() {
       if (this.isMobile) {
-        window.open('https://trentbrew-cv.framer.website/', '_self') // open CV on mobile
+        window.location.href = '/cv/' // open CV on mobile
       }
       setTimeout(() => {
         this.unveilMobile = true

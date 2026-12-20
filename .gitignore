@@ -1,5 +1,7 @@
 .DS_Store
 node_modules
+cv-site/node_modules
+/public/cv
 /dist
 
 
@@ -27,3 +29,5 @@ pnpm-debug.log*
 
 .vercel
 .env*
+rug/
+.trellis/worktrees/

@@ -63,7 +63,7 @@ export default {
           icon: 'document.svg',
           label: 'CV',
           slug: 'cv',
-          embed: 'https://trentbrew-cv.framer.website/',
+          embed: '/cv/',
           windowWidth: 1035,
           windowHeight: 437,
         },
@@ -294,7 +294,7 @@ export default {
         <template v-if="window.embed">
           <iframe :data-context="window.embed.includes('spotify.com')
             ? 'spotify'
-            : window.embed.includes('trentbrew-cv.framer.website')
+            : window.embed.includes('/cv/')
               ? 'cv'
               : window.embed.includes('brew.build')
                 ? 'brew'
